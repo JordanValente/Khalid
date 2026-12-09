@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import { pageTitle, site } from "../lib/content";
+
+const title = pageTitle("Mentions légales");
+const description = `Mentions légales du site ${site.name}.`;
+---
+
+<Base title={title} description={description} path="/mentions-legales/">
+  <section class="section">
+    <div class="wrap legal">
+      <p class="kicker">Informations</p>
+      <h1>Mentions légales</h1>
+      <h2>Éditeur</h2>
+      <p>{site.legalName || site.name}{site.founder.trim() ? `, ${site.founder.trim()}` : ""}.</p>
+      {site.siret.trim() ? <p>SIRET : {site.siret}</p> : <p>SIRET : à compléter dans les réglages du site.</p>}
+      {(site.streetAddress || site.city) && <p>{[site.streetAddress, site.postalCode, site.city].filter(Boolean).join(", ")}</p>}
+      {site.email.trim() && <p>E-mail : {site.email}</p>}
+      {site.phone.trim() && <p>Téléphone : {site.phone}</p>}
+      {site.qualifications.trim() && <p>Habilitations : {site.qualifications}</p>}
+      <h2>Hébergement</h2>
+      <p>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis.</p>
+      <h2>Propriété</h2>
+      <p>Les textes du site décrivent l’activité de {site.name}. Les études graphiques livrées avec le site peuvent être remplacées par les photos du propriétaire.</p>
+    </div>
+  </section>
+</Base>

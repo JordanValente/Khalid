@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "question": "Quels métiers Khalid prend-il en charge ?",
+      "answer": "Trois métiers, à domicile : la plomberie, l’électricité et la climatisation. Un seul interlocuteur suit la demande, du premier message jusqu’à la fin du chantier."
+    },
+    {
+      "question": "Comment le prix est-il annoncé ?",
+      "answer": "Un ordre de prix est donné avant le déplacement, à partir des tarifs publiés. Le montant est confirmé sur place, avant de démonter, et il n’est ajusté que si le constat change — avec un accord explicite."
+    },
+    {
+      "question": "Faut-il être présent pendant l’intervention ?",
+      "answer": "Oui pour l’ouverture du logement et la validation du montant. Une fois l’accès fait et le prix accepté, vous pouvez vaquer si la zone de travail est libre."
+    },
+    {
+      "question": "Y a-t-il des interventions en urgence ?",
+      "answer": "Une fuite active ou une panne qui coupe une partie du logement est prise en priorité, dans la journée quand le planning le permet. Le créneau exact est confirmé par retour, pas supposé."
+    },
+    {
+      "question": "Dans quel secteur ont lieu les déplacements ?",
+      "answer": "Le secteur se règle dans le site : chaque commune ajoutée devient une page. Sans commune publiée, indiquez la vôtre dans le formulaire. Le retour confirme si le déplacement est possible et à quelles conditions."
+    },
+    {
+      "question": "La climatisation est-elle rechargée à chaque entretien ?",
+      "answer": "Non. L’entretien contrôle les filtres, l’écoulement et le fonctionnement. Une charge en fluide frigorigène n’est faite que si une mesure le justifie, par un professionnel habilité."
+    },
+    {
+      "question": "Comment demander un créneau ?",
+      "answer": "Par le formulaire de contact : nom, moyen de réponse, commune, métier et ce qui se passe. Une photo accélère le diagnostic. La réponse confirme le créneau et l’ordre de prix."
+    },
+    {
+      "question": "Les tarifs du site sont-ils un devis ?",
+      "answer": "Non. Ce sont des montants indicatifs. Le devis, même court, est le message qui confirme le prix avant travaux. Les tarifs se mettent à jour dans l’administration, sans toucher au code."
+    }
+  ]
+}

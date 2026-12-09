@@ -1,0 +1,46 @@
+---
+import Base from "../../layouts/Base.astro";
+import Scene from "../../components/Scene.astro";
+import { pageTitle, paragraphs, site, zones } from "../../lib/content";
+import { breadcrumbNode } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return zones.map((zone) => ({ params: { slug: zone.slug }, props: { zone } }));
+}
+
+const { zone } = Astro.props;
+const title = pageTitle(`Plomberie, électricité et climatisation à ${zone.name}`);
+const description = zone.summary;
+const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
+---
+
+<Base
+  title={title}
+  description={description}
+  path={`/zone/${zone.slug}/`}
+  extraLd={[breadcrumbNode(origin, [
+    { name: "Accueil", path: "/" },
+    { name: "Secteur", path: "/zone/" },
+    { name: zone.name, path: `/zone/${zone.slug}/` },
+  ])]}
+>
+  <section class="mast">
+    <Scene variant="compact" mood="atelier" />
+    <div class="mast-copy">
+      <p class="crumbs"><a href="/">Accueil</a> / <a href="/zone/">Secteur</a> / {zone.name}</p>
+      <p class="eyebrow">Commune</p>
+      <h1>{site.name} à {zone.name}</h1>
+      <p class="lede">{zone.summary}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap prose">
+      {paragraphs(zone.body).map((paragraph) => <p>{paragraph}</p>)}
+      <div class="recall">
+        <strong>À retenir.</strong>
+        <p>{site.name} se déplace à {zone.name} pour la plomberie, l’électricité et la climatisation. Le créneau et l’ordre de prix se confirment avant le déplacement.</p>
+      </div>
+      <a class="btn btn-ink" href="/contact/">Demander un créneau à {zone.name}</a>
+    </div>
+  </section>
+</Base>

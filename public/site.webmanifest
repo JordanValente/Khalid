@@ -1,0 +1,9 @@
+{
+  "name": "Khalid",
+  "short_name": "Khalid",
+  "lang": "fr",
+  "display": "browser",
+  "background_color": "#10241e",
+  "theme_color": "#10241e",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

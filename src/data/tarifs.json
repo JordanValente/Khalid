@@ -1,0 +1,14 @@
+{
+  "note": "Montants indicatifs, confirmés par écrit avant toute intervention.",
+  "items": [
+    { "title": "Diagnostic plomberie", "service": "plomberie", "price": "79", "prefix": "À partir de", "unit": "déplacement", "detail": "Constat sur place. Déduit du montant si l’on enchaîne les travaux le jour même." },
+    { "title": "Débouchage d’un appareil", "service": "plomberie", "price": "120", "prefix": "À partir de", "unit": "appareil", "detail": "Évier, douche ou WC. La colonne d’immeuble, si elle est en cause, n’est pas comprise." },
+    { "title": "Remplacement d’un mitigeur", "service": "plomberie", "price": "90", "prefix": "À partir de", "unit": "pose", "detail": "Main-d’œuvre. La robinetterie fournie est ajoutée à son prix, annoncé avant commande." },
+    { "title": "Dépannage électrique", "service": "electricite", "price": "89", "prefix": "À partir de", "unit": "déplacement", "detail": "Recherche de panne sur un circuit. Aucun pontage, aucun calibre augmenté pour masquer un défaut." },
+    { "title": "Remplacement d’une prise ou d’un interrupteur", "service": "electricite", "price": "70", "prefix": "À partir de", "unit": "point", "detail": "Appareillage compris dans la limite d’un modèle standard. Un modèle choisi par vous est ajouté à son prix." },
+    { "title": "Mise en sécurité ciblée du tableau", "service": "electricite", "price": "350", "prefix": "À partir de", "unit": "sur visite", "detail": "Après ouverture du coffret. Un tableau entier se chiffre à part, avant travaux." },
+    { "title": "Entretien d’un split", "service": "climatisation", "price": "110", "prefix": "À partir de", "unit": "unité intérieure", "detail": "Filtres, condensats, essai. Le fluide n’est pas rechargé à l’aveugle." },
+    { "title": "Dépannage climatisation", "service": "climatisation", "price": "99", "prefix": "À partir de", "unit": "déplacement", "detail": "Diagnostic d’un appareil qui ne démarre plus, goutte ou souffle tiède." },
+    { "title": "Pose d’un monosplit", "service": "climatisation", "price": "", "prefix": "", "unit": "sur visite", "detail": "Visite obligatoire. Mur, longueur de liaison, évacuation et alimentation décident du montant." }
+  ]
+}

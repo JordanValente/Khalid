@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#10241e"/>
+  <path d="M80 470C220 440 300 250 430 230C590 206 640 390 780 340C940 284 980 140 1120 120" fill="none" stroke="#e3a36a" stroke-width="18" stroke-linecap="round"/>
+  <ellipse cx="860" cy="250" rx="150" ry="54" fill="none" stroke="#9fd7c9" stroke-width="2" opacity="0.8" transform="rotate(-16 860 250)"/>
+  <text x="80" y="180" fill="#e3a36a" font-family="Georgia, serif" font-size="28" letter-spacing="6">PLOMBERIE · ÉLECTRICITÉ · CLIMATISATION</text>
+  <text x="80" y="280" fill="#f7f1e7" font-family="Georgia, serif" font-size="84">Khalid</text>
+  <text x="80" y="350" fill="#f7f1e7" font-family="Georgia, serif" font-size="32" opacity="0.8">À domicile. Prix annoncé avant travaux.</text>
+</svg>

@@ -1,0 +1,27 @@
+---
+import { site, phoneHref } from "../lib/content";
+const path = Astro.url.pathname;
+const links = [
+  ["/services/", "Services"],
+  ["/tarifs/", "Tarifs"],
+  ["/zone/", "Secteur"],
+  ["/faq/", "Questions"],
+];
+---
+
+<header class="site-header" data-header>
+  <a class="logo" href="/">
+    {site.name}
+    <small>{site.tagline}</small>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>
+    Menu
+  </button>
+  <nav class="nav" id="menu" data-nav>
+    {links.map(([href, label]) => (
+      <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</a>
+    ))}
+    {phoneHref() && <a href={phoneHref()}>{site.phone}</a>}
+    <a class="btn btn-copper header-cta" href="/contact/">Demander un créneau</a>
+  </nav>
+</header>

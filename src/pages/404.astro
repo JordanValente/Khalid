@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { pageTitle } from "../lib/content";
+---
+
+<Base title={pageTitle("Page introuvable")} description="Cette page n’existe pas." robots="noindex">
+  <section class="section">
+    <div class="wrap prose">
+      <p class="kicker">404</p>
+      <h1>Cette page n’est pas là.</h1>
+      <p>Le lien est ancien, ou l’adresse a été tapée de travers.</p>
+      <a class="btn btn-ink" href="/">Retour à l’accueil</a>
+    </div>
+  </section>
+</Base>

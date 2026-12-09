@@ -1,0 +1,20 @@
+---
+import { formatPrice, type Tarif } from "../lib/content";
+interface Props { items: Tarif[] }
+const { items } = Astro.props;
+---
+
+<ul class="prices">
+  {items.map((item) => (
+    <li>
+      <div>
+        <h3>{item.title}</h3>
+        <p>{item.detail}</p>
+      </div>
+      <p class="price">
+        {formatPrice(item)}
+        {item.unit && <span class="unit">{item.unit}</span>}
+      </p>
+    </li>
+  ))}
+</ul>

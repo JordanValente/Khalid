@@ -1,0 +1,46 @@
+---
+import Base from "../../layouts/Base.astro";
+import Scene from "../../components/Scene.astro";
+import { cityLabel, pageTitle, site, zones, zonesIntro } from "../../lib/content";
+import { breadcrumbNode } from "../../lib/schema";
+
+const title = pageTitle(cityLabel() ? `Secteur à ${cityLabel()}` : "Secteur d’intervention");
+const description = zones.length
+  ? `Déplacements de ${site.name} : ${zones.map((zone) => zone.name).join(", ")}.`
+  : `Secteur d’intervention de ${site.name}. Indiquez votre commune : le retour confirme le déplacement.`;
+const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
+---
+
+<Base title={title} description={description} path="/zone/" extraLd={[breadcrumbNode(origin, [{ name: "Accueil", path: "/" }, { name: "Secteur", path: "/zone/" }])]}>
+  <section class="mast">
+    <Scene variant="compact" mood="flux" />
+    <div class="mast-copy">
+      <p class="crumbs"><a href="/">Accueil</a> / Secteur</p>
+      <p class="eyebrow">{cityLabel() || "À domicile"}</p>
+      <h1>Où l’on se déplace.</h1>
+      <p class="lede">{zonesIntro}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {zones.length ? (
+        <div class="zones">
+          {zones.map((zone) => (
+            <a class="zone-card" href={`/zone/${zone.slug}/`}>
+              <p class="kicker">Commune</p>
+              <h2>{zone.name}</h2>
+              <p class="muted">{zone.summary}</p>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="prose">
+          <p>Aucune commune n’est encore publiée. Le déplacement ne se devine pas : indiquez la vôtre dans le formulaire, avec le métier et le symptôme.</p>
+          <p>Maisons, appartements et petits locaux sont pris sur le même principe. Une copropriété avec colonne commune est dite comme telle : on s’arrête à la limite du logement.</p>
+          <p>{site.openingHoursLabel}. Une fuite active ou une coupure partielle passe devant, dans la journée quand le planning le permet.</p>
+          <a class="btn btn-ink" href="/contact/">Indiquer ma commune</a>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

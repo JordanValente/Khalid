@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "slug": "plomberie",
+      "name": "Plomberie",
+      "kicker": "L’eau",
+      "summary": "Fuites, débouchages, robinetterie, WC et chauffe-eau. Le prix est dit avant de démonter.",
+      "lead": "Une fuite n’attend pas un devis d’un mois. On commence par ce qui se voit : l’origine, ce qui est abîmé, ce qui peut attendre.",
+      "body": "Le geste couvre la recherche de fuite, le débouchage, la robinetterie, les WC et le chauffe-eau. Quand une pièce est à changer, la référence et le montant sont annoncés avant la commande.\n\nL’eau est coupée seulement sur la zone utile. Les joints, les siphons et les alimentations se remplacent sans ouvrir tout le mur « pour voir ». Si le constat change une fois l’accès fait, le nouveau montant est validé avant de continuer.",
+      "delay": "Créneau sous quelques jours. Une fuite active est traitée en priorité, dans la journée quand le planning le permet.",
+      "image": "/images/plomberie.svg",
+      "alt": "Conduite cuivrée sur fond sombre, évocation d’une intervention de plomberie",
+      "interventions": [
+        { "title": "Fuite et recherche", "text": "Fuite visible, suintement, trace au plafond. Repérage avant de casser." },
+        { "title": "Débouchage", "text": "Évier, douche, baignoire, WC. Sans promettre un miracle si la colonne est en cause." },
+        { "title": "Robinetterie et WC", "text": "Mitigeur, chasse, mécanisme, joint. Pièce annoncée avant pose." },
+        { "title": "Chauffe-eau", "text": "Plus d’eau chaude, fuite au groupe, diagnostic puis remplacement si c’est la bonne décision." }
+      ],
+      "faq": [
+        { "question": "Une fuite sous évier se répare-t-elle sans changer le meuble ?", "answer": "Oui, tant que le fond de meuble n’est pas détruit. On coupe l’alimentation, on change le flexible, le joint ou le siphon, puis on remet en eau sous contrôle." },
+        { "question": "Le débouchage est-il garanti si la colonne d’immeuble est bouchée ?", "answer": "Non. Si le bouchon est dans la colonne commune, l’intervention s’arrête à la limite du logement et le syndic doit prendre le relais. Ce constat est dit sur place." }
+      ]
+    },
+    {
+      "slug": "electricite",
+      "name": "Électricité",
+      "kicker": "Le courant",
+      "summary": "Pannes, prises, éclairage et protections de tableau. Rien n’est ponté pour « faire tenir ».",
+      "lead": "Un disjoncteur qui saute n’est pas un mystère à laisser dans le coffret. Le circuit en cause est identifié, la protection est contrôlée.",
+      "body": "Prises, interrupteurs, luminaires, et remplacement ciblé de protections. Une mise en sécurité plus large, tableau compris, se chiffre avant d’ouvrir les murs.\n\nAucun fil n’est laissé dénudé, aucun disjoncteur n’est remplacé par un calibre plus fort pour masquer un défaut. Si l’installation demande un contrôle plus large qu’un dépannage, c’est écrit dans le compte-rendu, pas glissé dans la facture.",
+      "delay": "Dépannage sur créneau court. Un tableau complet se visite avant chiffrage.",
+      "image": "/images/electricite.svg",
+      "alt": "Filet lumineux sur fond sombre, évocation d’un circuit électrique",
+      "interventions": [
+        { "title": "Panne de circuit", "text": "Plus de prises dans une pièce, différentiel qui ouvre, disjoncteur qui ne tient pas." },
+        { "title": "Appareillage", "text": "Prises, interrupteurs, va-et-vient, points lumineux." },
+        { "title": "Tableau", "text": "Remplacement d’une protection, repérage des circuits, mise en sécurité ciblée." },
+        { "title": "Éclairage", "text": "Pose ou remplacement d’un luminaire, avec vérification du point d’accroche." }
+      ],
+      "faq": [
+        { "question": "Pourquoi ne pas simplement monter le calibre du disjoncteur ?", "answer": "Parce que le calibre protège le câble, pas l’appareil qui gêne. L’augmenter masque un échauffement. On cherche le défaut, on ne le cache pas." },
+        { "question": "Faut-il refaire tout le tableau pour une prise morte ?", "answer": "Non. Une prise morte se traite sur son circuit. Le tableau n’est ouvert en remplacement que si la protection est hors d’usage ou inadaptée." }
+      ]
+    },
+    {
+      "slug": "climatisation",
+      "name": "Climatisation",
+      "kicker": "L’air",
+      "summary": "Entretien, dépannage et pose de monosplit. Le fluide frigorigène reste une affaire d’habilité.",
+      "lead": "Un split qui souffle tiède, qui goutte ou qui hurle se diagnostique sur place. L’entretien ne promet pas une température magique.",
+      "body": "Filtres, écoulement des condensats, mesures, bruit, puis un compte-rendu court. La pose d’un monosplit se visite avant chiffrage : support du mur, longueur de liaison, évacuation, alimentation électrique.\n\nLa manipulation du fluide frigorigène relève d’un professionnel habilité. Les attestations se renseignent dans les réglages du site et s’affichent ici dès qu’elles sont saisies.",
+      "delay": "Entretien sur rendez-vous. Une pose se cale après la visite, pas au téléphone.",
+      "image": "/images/climatisation.svg",
+      "alt": "Anneau d’air pâle sur fond sombre, évocation d’une climatisation",
+      "interventions": [
+        { "title": "Entretien", "text": "Filtres, bac à condensats, contrôle visuel des liaisons, essai de fonctionnement." },
+        { "title": "Dépannage", "text": "Ne démarre plus, souffle tiède, goutte dans la pièce, bruit nouveau." },
+        { "title": "Pose monosplit", "text": "Visite, implantation, alimentation, puis pose. Le montant dépend du mur et de la liaison." },
+        { "title": "Condensats", "text": "Écoulement bouché, pompe, pente. Souvent la cause d’une fuite d’eau attribuée à tort au fluide." }
+      ],
+      "faq": [
+        { "question": "À quelle fréquence entretenir un split ?", "answer": "Une fois par an pour un usage domestique, avant la saison chaude. Un local professionnel qui tourne toute l’année gagne à un passage plus rapproché." },
+        { "question": "Peut-on annoncer le prix d’une pose au téléphone ?", "answer": "On peut donner un ordre de grandeur. Le montant ferme attend la visite : nature du mur, longueur de liaison, évacuation et ligne électrique changent le chantier." }
+      ]
+    }
+  ]
+}

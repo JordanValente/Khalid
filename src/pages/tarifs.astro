@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import Scene from "../components/Scene.astro";
+import PriceList from "../components/PriceList.astro";
+import { pageTitle, services, tarifsFor, tarifsNote } from "../lib/content";
+import { breadcrumbNode } from "../lib/schema";
+
+const title = pageTitle("Tarifs");
+const description = "Tarifs indicatifs de plomberie, d’électricité et de climatisation. Montants confirmés avant travaux.";
+const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
+---
+
+<Base title={title} description={description} path="/tarifs/" extraLd={[breadcrumbNode(origin, [{ name: "Accueil", path: "/" }, { name: "Tarifs", path: "/tarifs/" }])]}>
+  <section class="mast">
+    <Scene variant="compact" mood="atelier" />
+    <div class="mast-copy">
+      <p class="crumbs"><a href="/">Accueil</a> / Tarifs</p>
+      <p class="eyebrow">Indicatifs</p>
+      <h1>Le prix avant le démontage.</h1>
+      <p class="lede">{tarifsNote}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {services.map((service) => (
+        <section style="margin-bottom: 2.5rem">
+          <div class="section-head">
+            <h2>{service.name}</h2>
+            <p><a href={`/services/${service.slug}/`}>Voir le métier</a></p>
+          </div>
+          <PriceList items={tarifsFor(service.slug)} />
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>

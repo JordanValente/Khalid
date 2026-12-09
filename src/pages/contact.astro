@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import Scene from "../components/Scene.astro";
+import { pageTitle, services, site } from "../lib/content";
+import { breadcrumbNode } from "../lib/schema";
+
+const title = pageTitle("Contact");
+const description = `Demander un créneau à ${site.name} : commune, métier et ce qui se passe. Réponse avec l’ordre de prix.`;
+const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
+---
+
+<Base title={title} description={description} path="/contact/" extraLd={[breadcrumbNode(origin, [{ name: "Accueil", path: "/" }, { name: "Contact", path: "/contact/" }])]}>
+  <section class="mast">
+    <Scene variant="compact" mood="atelier" />
+    <div class="mast-copy">
+      <p class="crumbs"><a href="/">Accueil</a> / Contact</p>
+      <p class="eyebrow">{site.openingHoursLabel}</p>
+      <h1>Dites ce qui cloche.</h1>
+      <p class="lede">Commune, métier, symptôme. Une photo aide. Le retour confirme le créneau et l’ordre de prix.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <form class="form" name="contact" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hp" aria-hidden="true"><label>Ne pas remplir<input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <label>Nom<input name="nom" type="text" required autocomplete="name" /></label>
+        <label>E-mail<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" /></label>
+        <label>Commune<input name="commune" type="text" required autocomplete="address-level2" /></label>
+        <label>
+          Métier
+          <select name="service" required>
+            <option value="">Choisir</option>
+            {services.map((service) => <option value={service.slug}>{service.name}</option>)}
+          </select>
+        </label>
+        <label>Message<textarea name="message" rows="6" required></textarea></label>
+        <button class="btn btn-ink" type="submit">Envoyer</button>
+      </form>
+    </div>
+  </section>
+</Base>

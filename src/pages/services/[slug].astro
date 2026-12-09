@@ -1,0 +1,74 @@
+---
+import Base from "../../layouts/Base.astro";
+import Scene from "../../components/Scene.astro";
+import PriceList from "../../components/PriceList.astro";
+import FaqList from "../../components/FaqList.astro";
+import { pageTitle, paragraphs, services, site, tarifsFor } from "../../lib/content";
+import { breadcrumbNode, faqNode, serviceNode } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const title = pageTitle(service.name);
+const description = service.summary;
+const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
+const prices = tarifsFor(service.slug);
+const others = services.filter((item) => item.slug !== service.slug);
+---
+
+<Base
+  title={title}
+  description={description}
+  path={`/services/${service.slug}/`}
+  extraLd={[
+    serviceNode(origin, service),
+    faqNode(service.faq),
+    breadcrumbNode(origin, [
+      { name: "Accueil", path: "/" },
+      { name: "Services", path: "/services/" },
+      { name: service.name, path: `/services/${service.slug}/` },
+    ]),
+  ]}
+>
+  <section class="mast">
+    <Scene variant="compact" mood={service.slug === "climatisation" ? "flux" : "atelier"} />
+    <div class="mast-copy">
+      <p class="crumbs"><a href="/">Accueil</a> / <a href="/services/">Services</a> / {service.name}</p>
+      <p class="eyebrow">{service.kicker}</p>
+      <h1>{service.name}</h1>
+      <p class="lede">{service.lead}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap layout">
+      <article class="prose">
+        {paragraphs(service.body).map((paragraph) => <p>{paragraph}</p>)}
+        <p>{service.delay}</p>
+        {site.qualifications.trim() && service.slug === "climatisation" && <p>{site.qualifications}</p>}
+        <div class="recall">
+          <strong>À retenir.</strong>
+          <p>{service.summary}</p>
+        </div>
+        <h2>Interventions</h2>
+        <ul class="list">
+          {service.interventions.map((item) => (
+            <li>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ul>
+        <h2>Questions sur ce métier</h2>
+        <FaqList items={service.faq} />
+      </article>
+      <aside class="side">
+        <p class="kicker">Tarifs liés</p>
+        <PriceList items={prices} />
+        <a class="btn btn-ink" href="/contact/">Demander ce métier</a>
+        <p class="muted">Autres métiers : {others.map((item) => item.name).join(", ")}.</p>
+      </aside>
+    </div>
+  </section>
+</Base>

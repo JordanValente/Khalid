@@ -1,0 +1,84 @@
+---
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/outfit";
+import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { cityLabel, homeDescription, site } from "../lib/content";
+import { businessNode, webPageNode, websiteNode } from "../lib/schema";
+
+interface Props {
+  title: string;
+  description?: string;
+  path?: string;
+  robots?: string;
+  extraLd?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = homeDescription(),
+  path = Astro.url.pathname,
+  robots,
+  extraLd = [],
+} = Astro.props;
+
+const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
+const canonical = new URL(path, `${origin}/`).href;
+const image = new URL("/og.svg", `${origin}/`).href;
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [websiteNode(origin), businessNode(origin), webPageNode(origin, path, title, description), ...extraLd],
+};
+const json = JSON.stringify(graph).replace(/</g, "\\u003c");
+const latitude = site.latitude.trim();
+const longitude = site.longitude.trim();
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {robots && <meta name="robots" content={robots} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr-FR" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="theme-color" content="#10241e" />
+    {cityLabel() && <meta name="geo.placename" content={cityLabel()} />}
+    {site.region.trim() && <meta name="geo.region" content={site.region.trim()} />}
+    {latitude && longitude && <meta name="ICBM" content={`${latitude}, ${longitude}`} />}
+    {latitude && longitude && <meta name="geo.position" content={`${latitude};${longitude}`} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="generator" content={Astro.generator} />
+    <script type="application/ld+json" set:html={json} />
+    <ClientRouter />
+  </head>
+  <body>
+    <div class="progress" data-progress aria-hidden="true"></div>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <Header />
+    <main id="contenu">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/ui";
+    </script>
+  </body>
+</html>

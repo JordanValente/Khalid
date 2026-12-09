@@ -1,0 +1,17 @@
+{
+  "name": "khalid",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.6.0",
+    "@fontsource-variable/fraunces": "^5.2.0",
+    "@fontsource-variable/outfit": "^5.2.0",
+    "astro": "^5.16.0",
+    "three": "^0.171.0"
+  }
+}

@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import { pageTitle, site } from "../lib/content";
+---
+
+<Base title={pageTitle("Confidentialité")} description={`Politique de confidentialité du formulaire de contact de ${site.name}.`} path="/confidentialite/">
+  <section class="section">
+    <div class="wrap legal">
+      <p class="kicker">Formulaire</p>
+      <h1>Confidentialité</h1>
+      <p>Le formulaire sert à répondre à une demande de créneau. Il collecte le nom, l’e-mail, le téléphone s’il est donné, la commune, le métier et le message.</p>
+      <h2>Qui reçoit quoi</h2>
+      <p>Les envois sont traités par Netlify (Netlify Forms), puis lus par {site.name} pour répondre. Ils ne sont pas vendus et ne servent pas à une lettre d’information.</p>
+      <h2>Durée</h2>
+      <p>Le message est gardé le temps de traiter la demande et des suites éventuelles du chantier, puis supprimé.</p>
+      <h2>Vos droits</h2>
+      <p>Vous pouvez demander l’accès, la correction ou l’effacement en écrivant via le formulaire ou à l’adresse publiée dans les mentions légales.</p>
+      <p>Hébergeur : Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis.</p>
+    </div>
+  </section>
+</Base>

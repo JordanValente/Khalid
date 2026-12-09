@@ -1,0 +1,30 @@
+---
+import { mailHref, phoneHref, sameAs, site } from "../lib/content";
+const links = sameAs();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>{site.name}</h2>
+      <p>{site.tagline}. Intervention à domicile, prix annoncé avant travaux.</p>
+    </div>
+    <div>
+      <p>{site.openingHoursLabel}</p>
+      {site.streetAddress && <p>{site.streetAddress}</p>}
+      {(site.postalCode || site.city) && <p>{[site.postalCode, site.city].filter(Boolean).join(" ")}</p>}
+      {phoneHref() && <p><a href={phoneHref()}>{site.phone}</a></p>}
+      {mailHref() && <p><a href={mailHref()}>{site.email}</a></p>}
+      {!phoneHref() && !mailHref() && <p><a href="/contact/">Écrire via le formulaire</a></p>}
+    </div>
+    <div>
+      <p><a href="/mentions-legales/">Mentions légales</a></p>
+      <p><a href="/confidentialite/">Confidentialité</a></p>
+      <p><a href="/faq/">Questions fréquentes</a></p>
+      {links.map((href) => <p><a href={href}>{href.replace(/^https?:\/\//, "")}</a></p>)}
+    </div>
+  </div>
+  <div class="wrap fine">
+    <p>© {new Date().getFullYear()} {site.legalName || site.name}. Tarifs indicatifs, confirmés avant intervention.</p>
+  </div>
+</footer>

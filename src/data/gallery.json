@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "src": "/images/plomberie.svg", "alt": "Conduite cuivrée, étude graphique d’une alimentation d’eau", "caption": "Alimentation" },
+    { "src": "/images/electricite.svg", "alt": "Tracé lumineux, étude graphique d’un circuit", "caption": "Circuit" },
+    { "src": "/images/climatisation.svg", "alt": "Anneaux pâles, étude graphique d’un flux d’air", "caption": "Souffle" },
+    { "src": "/images/joint.svg", "alt": "Bride et tube, étude graphique d’un raccord", "caption": "Raccord" }
+  ]
+}
