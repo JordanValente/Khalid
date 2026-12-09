@@ -2,10 +2,9 @@
 import "@fontsource-variable/fraunces";
 import "@fontsource-variable/outfit";
 import "../styles/global.css";
-import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { cityLabel, homeDescription, site } from "../lib/content";
+import { cityLabel, fallbackOrigin, homeDescription, site, themeVars } from "../lib/content";
 import { businessNode, webPageNode, websiteNode } from "../lib/schema";
 
 interface Props {
@@ -24,7 +23,9 @@ const {
   extraLd = [],
 } = Astro.props;
 
-const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
+const origin = (Astro.site ?? new URL(fallbackOrigin)).origin;
+const theme = themeVars();
+const themeCss = `:root{--paper:${theme.paper};--paper-2:${theme.paper};--ink:${theme.ink};--muted:${theme.muted};--pine:${theme.pine};--pine-2:${theme.pine2};--copper:${theme.copper};--copper-deep:${theme.copperDeep};--cream:${theme.cream};--line:color-mix(in srgb,${theme.ink} 12%,transparent);--line-light:color-mix(in srgb,${theme.cream} 18%,transparent)}`;
 const canonical = new URL(path, `${origin}/`).href;
 const image = new URL("/og.svg", `${origin}/`).href;
 const graph = {
@@ -58,7 +59,8 @@ const longitude = site.longitude.trim();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
-    <meta name="theme-color" content="#10241e" />
+    <meta name="theme-color" content={theme.pine} />
+    <style is:inline set:html={themeCss}></style>
     {cityLabel() && <meta name="geo.placename" content={cityLabel()} />}
     {site.region.trim() && <meta name="geo.region" content={site.region.trim()} />}
     {latitude && longitude && <meta name="ICBM" content={`${latitude}, ${longitude}`} />}
@@ -67,10 +69,8 @@ const longitude = site.longitude.trim();
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
     <script type="application/ld+json" set:html={json} />
-    <ClientRouter />
   </head>
   <body>
-    <div class="progress" data-progress aria-hidden="true"></div>
     <a class="skip" href="#contenu">Aller au contenu</a>
     <Header />
     <main id="contenu">

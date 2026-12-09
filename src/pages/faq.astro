@@ -1,18 +1,18 @@
 ---
 import Base from "../layouts/Base.astro";
-import Scene from "../components/Scene.astro";
+import Cover from "../components/Cover.astro";
 import FaqList from "../components/FaqList.astro";
-import { faqs, pageTitle } from "../lib/content";
+import { fallbackOrigin, faqs, pageTitle, site } from "../lib/content";
 import { breadcrumbNode, faqNode } from "../lib/schema";
 
 const title = pageTitle("Questions fréquentes");
-const description = "Prix, présence, urgences, secteur et climatisation : les réponses courtes de Khalid.";
-const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
+const description = `Prix, présence, urgences, secteur et climatisation : les réponses de ${site.name}.`;
+const origin = (Astro.site ?? new URL(fallbackOrigin)).origin;
 ---
 
 <Base title={title} description={description} path="/faq/" extraLd={[faqNode(faqs), breadcrumbNode(origin, [{ name: "Accueil", path: "/" }, { name: "Questions", path: "/faq/" }])]}>
   <section class="mast">
-    <Scene variant="compact" mood="flux" />
+    <Cover image={site.heroImage} alt="" />
     <div class="mast-copy">
       <p class="crumbs"><a href="/">Accueil</a> / Questions</p>
       <p class="eyebrow">Réponses courtes</p>

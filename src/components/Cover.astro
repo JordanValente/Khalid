@@ -1,0 +1,11 @@
+---
+interface Props {
+  image: string;
+  alt?: string;
+}
+const { image, alt = "" } = Astro.props;
+---
+
+<div class="cover">
+  <img src={image} alt={alt} width="1600" height="900" />
+</div>

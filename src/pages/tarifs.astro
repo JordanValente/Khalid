@@ -1,18 +1,18 @@
 ---
 import Base from "../layouts/Base.astro";
-import Scene from "../components/Scene.astro";
+import Cover from "../components/Cover.astro";
 import PriceList from "../components/PriceList.astro";
-import { pageTitle, services, tarifsFor, tarifsNote } from "../lib/content";
+import { fallbackOrigin, pageTitle, priceGrids, site, tarifsNote } from "../lib/content";
 import { breadcrumbNode } from "../lib/schema";
 
 const title = pageTitle("Tarifs");
-const description = "Tarifs indicatifs de plomberie, d’électricité et de climatisation. Montants confirmés avant travaux.";
-const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
+const description = "Grilles tarifaires de plomberie, d’électricité et de climatisation. Montants confirmés avant travaux.";
+const origin = (Astro.site ?? new URL(fallbackOrigin)).origin;
 ---
 
 <Base title={title} description={description} path="/tarifs/" extraLd={[breadcrumbNode(origin, [{ name: "Accueil", path: "/" }, { name: "Tarifs", path: "/tarifs/" }])]}>
   <section class="mast">
-    <Scene variant="compact" mood="atelier" />
+    <Cover image={site.heroImage} alt="" />
     <div class="mast-copy">
       <p class="crumbs"><a href="/">Accueil</a> / Tarifs</p>
       <p class="eyebrow">Indicatifs</p>
@@ -22,13 +22,13 @@ const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
   </section>
   <section class="section">
     <div class="wrap">
-      {services.map((service) => (
-        <section style="margin-bottom: 2.5rem">
+      {priceGrids.map((grid) => (
+        <section class="grid-block">
           <div class="section-head">
-            <h2>{service.name}</h2>
-            <p><a href={`/services/${service.slug}/`}>Voir le métier</a></p>
+            <h2>{grid.title}</h2>
+            <p>{grid.intro} <a href={`/services/${grid.id}/`}>Voir le métier</a></p>
           </div>
-          <PriceList items={tarifsFor(service.slug)} />
+          <PriceList items={grid.items} />
         </section>
       ))}
     </div>

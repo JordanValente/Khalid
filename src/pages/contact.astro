@@ -1,17 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
-import Scene from "../components/Scene.astro";
-import { pageTitle, services, site } from "../lib/content";
+import Cover from "../components/Cover.astro";
+import { fallbackOrigin, mailHref, pageTitle, services, site } from "../lib/content";
 import { breadcrumbNode } from "../lib/schema";
 
 const title = pageTitle("Contact");
 const description = `Demander un créneau à ${site.name} : commune, métier et ce qui se passe. Réponse avec l’ordre de prix.`;
-const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
+const origin = (Astro.site ?? new URL(fallbackOrigin)).origin;
 ---
 
 <Base title={title} description={description} path="/contact/" extraLd={[breadcrumbNode(origin, [{ name: "Accueil", path: "/" }, { name: "Contact", path: "/contact/" }])]}>
   <section class="mast">
-    <Scene variant="compact" mood="atelier" />
+    <Cover image={site.heroImage} alt="" />
     <div class="mast-copy">
       <p class="crumbs"><a href="/">Accueil</a> / Contact</p>
       <p class="eyebrow">{site.openingHoursLabel}</p>
@@ -21,6 +21,7 @@ const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
   </section>
   <section class="section">
     <div class="wrap">
+      {mailHref() && <p class="direct-mail">Ou directement : <a href={mailHref()}>{site.email}</a></p>}
       <form class="form" name="contact" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="contact" />
         <p class="hp" aria-hidden="true"><label>Ne pas remplir<input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>

@@ -1,19 +1,19 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Scene from "../../components/Scene.astro";
-import { cityLabel, pageTitle, site, zones, zonesIntro } from "../../lib/content";
+import Cover from "../../components/Cover.astro";
+import { cityLabel, fallbackOrigin, pageTitle, site, zones, zonesIntro } from "../../lib/content";
 import { breadcrumbNode } from "../../lib/schema";
 
 const title = pageTitle(cityLabel() ? `Secteur à ${cityLabel()}` : "Secteur d’intervention");
 const description = zones.length
   ? `Déplacements de ${site.name} : ${zones.map((zone) => zone.name).join(", ")}.`
   : `Secteur d’intervention de ${site.name}. Indiquez votre commune : le retour confirme le déplacement.`;
-const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
+const origin = (Astro.site ?? new URL(fallbackOrigin)).origin;
 ---
 
 <Base title={title} description={description} path="/zone/" extraLd={[breadcrumbNode(origin, [{ name: "Accueil", path: "/" }, { name: "Secteur", path: "/zone/" }])]}>
   <section class="mast">
-    <Scene variant="compact" mood="flux" />
+    <Cover image={site.heroImage} alt="" />
     <div class="mast-copy">
       <p class="crumbs"><a href="/">Accueil</a> / Secteur</p>
       <p class="eyebrow">{cityLabel() || "À domicile"}</p>

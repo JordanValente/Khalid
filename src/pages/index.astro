@@ -1,22 +1,23 @@
 ---
 import Base from "../layouts/Base.astro";
-import Scene from "../components/Scene.astro";
+import Cover from "../components/Cover.astro";
 import PriceList from "../components/PriceList.astro";
 import FaqList from "../components/FaqList.astro";
-import { cityLabel, faqs, gallery, homeDescription, homeTitle, services, site, tarifs, tarifsNote } from "../lib/content";
+import { cityLabel, faqs, gallery, homeDescription, homeTitle, priceGrids, reviewDateLabel, services, site, tarifsNote } from "../lib/content";
 import { faqNode } from "../lib/schema";
 
 const where = cityLabel() ? `À ${cityLabel()}` : "À domicile";
+const review = site.review?.text?.trim() ? site.review : null;
 ---
 
 <Base title={homeTitle()} description={homeDescription()} path="/" extraLd={[faqNode(faqs)]}>
   <section class="hero">
-    <Scene variant="full" mood="atelier" />
+    <Cover image={site.heroImage} alt={site.heroAlt} />
     <div class="hero-copy">
       <p class="eyebrow">{where} · {site.tagline}</p>
-      <h1>L’eau, le courant et l’air, remis en ordre.</h1>
+      <h1>Plomberie, climatisation, électricité.</h1>
       <p class="lede">
-        {site.name} intervient à domicile. Le diagnostic est dit clairement, le prix est annoncé avant de démonter, le chantier est laissé propre.
+        {site.name} intervient chez les particuliers. Dépannage sanitaire, chauffe-eau, pose et entretien de climatiseurs, petits travaux électriques. Le prix est annoncé avant de démonter.
       </p>
       <div class="hero-actions">
         <a class="btn btn-copper" href="/contact/">Demander un créneau</a>
@@ -25,16 +26,16 @@ const where = cityLabel() ? `À ${cityLabel()}` : "À domicile";
     </div>
     <dl class="facts">
       <div>
-        <dt>Avant</dt>
-        <dd>Un ordre de prix, pas une surprise.</dd>
+        <dt>Secteur</dt>
+        <dd>Saint-Hippolyte-du-Fort, Ganges, Sauve, Quissac.</dd>
       </div>
       <div>
-        <dt>Pendant</dt>
-        <dd>Un seul interlocuteur sur les trois métiers.</dd>
+        <dt>Horaires</dt>
+        <dd>{site.openingHoursLabel}.</dd>
       </div>
       <div>
-        <dt>Après</dt>
-        <dd>La zone de travail est essuyée.</dd>
+        <dt>Prix</dt>
+        <dd>Confirmé avant les travaux.</dd>
       </div>
     </dl>
   </section>
@@ -42,12 +43,12 @@ const where = cityLabel() ? `À ${cityLabel()}` : "À domicile";
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Trois gestes, un même soin.</h2>
-        <p>Plomberie, électricité, climatisation. Chaque métier a sa page, ses interventions et ses montants.</p>
+        <h2>Trois métiers.</h2>
+        <p>Chaque page détaille le geste, le délai et la grille de prix liée.</p>
       </div>
       <div class="cards">
-        {services.map((service, index) => (
-          <a class="card" data-tilt data-reveal style={`--d:${index * 80}ms`} href={`/services/${service.slug}/`}>
+        {services.map((service) => (
+          <a class="card" href={`/services/${service.slug}/`}>
             <div class="card-visual"><img src={service.image} alt={service.alt} width="800" height="600" /></div>
             <div class="card-body">
               <p class="kicker">{service.kicker}</p>
@@ -63,28 +64,32 @@ const where = cityLabel() ? `À ${cityLabel()}` : "À domicile";
 
   <section class="section" style="padding-top: 0">
     <div class="wrap matter">
-      <div class="matter-copy" data-reveal>
-        <p class="kicker">Matière</p>
-        <h2>Cuivre, arc, souffle.</h2>
-        <p>Chaque chantier croise trois matières. Le tube qui conduit l’eau. Le circuit qui ne pardonne pas l’à-peu-près. L’air, qu’il faut extraire, filtrer ou refroidir. Rien de tout cela ne se règle seulement depuis un formulaire : ça se voit sur place.</p>
-        <p>Les prix, eux, restent écrits dans la page. L’image ne les remplace pas.</p>
+      <div class="matter-copy">
+        <p class="kicker">L’activité</p>
+        <h2>Un artisan, sur place.</h2>
+        <p>Petits dépannages de plomberie, remplacement de chauffe-eau, pose et entretien de climatiseurs, travaux d’électricité dans le logement. Envoyez la commune et ce qui ne va pas : le retour propose un créneau et un ordre de prix.</p>
+        {site.qualifications.trim() && <p>{site.qualifications}</p>}
+        {site.siret.trim() && <p>SIRET {site.siret}. {site.legalForm}.</p>}
       </div>
-      <div class="matter-stage" data-reveal style="--d:120ms">
-        <Scene variant="compact" mood="flux" />
-      </div>
+      <figure class="matter-photo">
+        <img src="/images/climatisation.jpg" alt="Unité intérieure de climatisation, photo d’illustration" width="1200" height="900" />
+      </figure>
     </div>
   </section>
 
   <section class="section" style="padding-top: 0">
     <div class="wrap">
       <div class="section-head">
-        <h2>Des montants lisibles.</h2>
+        <h2>Grilles tarifaires.</h2>
         <p>{tarifsNote}</p>
       </div>
-      <div data-reveal>
-        <PriceList items={tarifs.slice(0, 6)} />
-      </div>
-      <div class="actions"><a class="btn btn-ink" href="/tarifs/">Tous les tarifs</a></div>
+      {priceGrids.map((grid) => (
+        <section class="grid-block">
+          <h3>{grid.title}</h3>
+          <PriceList items={grid.items.slice(0, 3)} />
+        </section>
+      ))}
+      <div class="actions"><a class="btn btn-ink" href="/tarifs/">Toutes les grilles</a></div>
     </div>
   </section>
 
@@ -92,13 +97,13 @@ const where = cityLabel() ? `À ${cityLabel()}` : "À domicile";
     <div class="wrap">
       <div class="section-head">
         <h2>Comment ça se passe.</h2>
-        <p>Quatre temps, toujours les mêmes. Le créneau se confirme par retour, il ne se devine pas.</p>
+        <p>Le créneau se confirme par retour.</p>
       </div>
       <div class="steps">
-        <article class="step" data-reveal><span>01</span><h3>Vous décrivez</h3><p class="muted">Commune, symptôme, photo si vous en avez une.</p></article>
-        <article class="step" data-reveal style="--d:80ms"><span>02</span><h3>On confirme</h3><p class="muted">Créneau et ordre de prix avant le déplacement.</p></article>
-        <article class="step" data-reveal style="--d:160ms"><span>03</span><h3>On intervient</h3><p class="muted">Le montant ne bouge que si le constat change, et vous le validez.</p></article>
-        <article class="step" data-reveal style="--d:240ms"><span>04</span><h3>On laisse net</h3><p class="muted">Zone essuyée. Pièces remplacées emportées si vous le demandez.</p></article>
+        <article class="step"><span>01</span><h3>Vous décrivez</h3><p class="muted">Commune, symptôme, photo si vous en avez une.</p></article>
+        <article class="step"><span>02</span><h3>On confirme</h3><p class="muted">Créneau et ordre de prix avant le déplacement.</p></article>
+        <article class="step"><span>03</span><h3>On intervient</h3><p class="muted">Le montant ne bouge que si le constat change, et vous le validez.</p></article>
+        <article class="step"><span>04</span><h3>On laisse net</h3><p class="muted">Zone essuyée. Pièces remplacées emportées si vous le demandez.</p></article>
       </div>
     </div>
   </section>
@@ -106,12 +111,12 @@ const where = cityLabel() ? `À ${cityLabel()}` : "À domicile";
   <section class="section" style="padding-top: 0">
     <div class="wrap">
       <div class="section-head">
-        <h2>Études.</h2>
-        <p>Les études laissent la place aux photos de chantier. Le texte et les prix restent dans la page.</p>
+        <h2>Aperçu des interventions.</h2>
+        <p>Photos d’illustration. Elles se remplacent par les chantiers réels dans le back-office.</p>
       </div>
       <ul class="bento">
-        {gallery.map((item, index) => (
-          <li data-reveal style={`--d:${index * 70}ms`}>
+        {gallery.map((item) => (
+          <li>
             <figure class="shot">
               <img src={item.src} alt={item.alt} width="900" height="1100" />
               <figcaption>{item.caption}</figcaption>
@@ -122,11 +127,23 @@ const where = cityLabel() ? `À ${cityLabel()}` : "À domicile";
     </div>
   </section>
 
+  {review && (
+    <section class="section" style="padding-top: 0">
+      <div class="wrap">
+        <figure class="review">
+          <p class="kicker">{review.rating}/5 · {review.service}</p>
+          <blockquote>{review.text}</blockquote>
+          <figcaption>{review.author}{reviewDateLabel() ? ` · ${reviewDateLabel()}` : ""}</figcaption>
+        </figure>
+      </div>
+    </section>
+  )}
+
   <section class="section" style="padding-top: 0">
     <div class="wrap">
       <div class="section-head">
         <h2>Questions directes.</h2>
-        <p>Des réponses courtes, les mêmes que celles lues par les moteurs.</p>
+        <p>Les réponses utiles avant d’écrire.</p>
       </div>
       <FaqList items={faqs.slice(0, 5)} />
       <div class="actions"><a class="btn btn-ink" href="/faq/">Toutes les questions</a></div>

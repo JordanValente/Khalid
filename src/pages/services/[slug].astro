@@ -1,9 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Scene from "../../components/Scene.astro";
+import Cover from "../../components/Cover.astro";
 import PriceList from "../../components/PriceList.astro";
 import FaqList from "../../components/FaqList.astro";
-import { pageTitle, paragraphs, services, site, tarifsFor } from "../../lib/content";
+import { fallbackOrigin, pageTitle, paragraphs, services, site, tarifsFor } from "../../lib/content";
 import { breadcrumbNode, faqNode, serviceNode } from "../../lib/schema";
 
 export function getStaticPaths() {
@@ -13,7 +13,7 @@ export function getStaticPaths() {
 const { service } = Astro.props;
 const title = pageTitle(service.name);
 const description = service.summary;
-const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
+const origin = (Astro.site ?? new URL(fallbackOrigin)).origin;
 const prices = tarifsFor(service.slug);
 const others = services.filter((item) => item.slug !== service.slug);
 ---
@@ -33,7 +33,7 @@ const others = services.filter((item) => item.slug !== service.slug);
   ]}
 >
   <section class="mast">
-    <Scene variant="compact" mood={service.slug === "climatisation" ? "flux" : "atelier"} />
+    <Cover image={service.image} alt={service.alt} />
     <div class="mast-copy">
       <p class="crumbs"><a href="/">Accueil</a> / <a href="/services/">Services</a> / {service.name}</p>
       <p class="eyebrow">{service.kicker}</p>

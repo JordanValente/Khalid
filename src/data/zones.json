@@ -1,4 +1,29 @@
 {
-  "intro": "Le déplacement se confirme commune par commune. Ajoutez les vôtres dans l’administration : chacune obtient une page.",
-  "items": []
+  "intro": "EPC Confort se déplace autour de Saint-Hippolyte-du-Fort. Chaque commune ci-dessous a sa page. Une autre commune se confirme au message.",
+  "items": [
+    {
+      "slug": "saint-hippolyte-du-fort",
+      "name": "Saint-Hippolyte-du-Fort",
+      "summary": "Siège de l’activité. Plomberie, chauffe-eau, climatisation et électricité à domicile.",
+      "body": "Les dépannages de plomberie, le remplacement d’un chauffe-eau et l’entretien d’un climatiseur se calent depuis Saint-Hippolyte-du-Fort.\n\nIndiquez le quartier et ce qui ne fonctionne plus. Le retour donne le créneau et l’ordre de prix avant le déplacement."
+    },
+    {
+      "slug": "ganges",
+      "name": "Ganges",
+      "summary": "Déplacement à Ganges pour la plomberie, le chauffage, la climatisation et l’électricité.",
+      "body": "Ganges est dans le secteur habituel. Un robinet, un mitigeur, une fuite sous évier ou un split qui goutte se traitent sur place après confirmation du montant.\n\nLa pose d’un climatiseur se visite avant chiffrage : mur, liaison frigorifique et alimentation ne se devinent pas au téléphone."
+    },
+    {
+      "slug": "sauve",
+      "name": "Sauve",
+      "summary": "Interventions à Sauve, du dépannage sanitaire aux petits travaux électriques.",
+      "body": "Sauve est desservie pour les dépannages et les remplacements courants : robinetterie, siphon, chauffe-eau, entretien de climatisation, prise ou point lumineux.\n\nPrécisez la commune dans le formulaire. Le créneau est confirmé par retour, pas supposé."
+    },
+    {
+      "slug": "quissac",
+      "name": "Quissac",
+      "summary": "Déplacement à Quissac pour le sanitaire, le chauffe-eau et la climatisation.",
+      "body": "Quissac fait partie des communes couvertes. Les petits dépannages de plomberie et l’entretien d’un climatiseur se planifient après un message avec le symptôme et, si possible, une photo.\n\nUn chantier plus long, pose comprise, attend une visite."
+    }
+  ]
 }

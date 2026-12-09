@@ -1,17 +1,17 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Scene from "../../components/Scene.astro";
-import { pageTitle, services, site } from "../../lib/content";
+import Cover from "../../components/Cover.astro";
+import { fallbackOrigin, pageTitle, services, site } from "../../lib/content";
 import { breadcrumbNode } from "../../lib/schema";
 
 const title = pageTitle("Services");
 const description = `Plomberie, électricité et climatisation avec ${site.name}. Trois métiers, un interlocuteur, un prix annoncé avant travaux.`;
-const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
+const origin = (Astro.site ?? new URL(fallbackOrigin)).origin;
 ---
 
 <Base title={title} description={description} path="/services/" extraLd={[breadcrumbNode(origin, [{ name: "Accueil", path: "/" }, { name: "Services", path: "/services/" }])]}>
   <section class="mast">
-    <Scene variant="compact" mood="flux" />
+    <Cover image={site.heroImage} alt="" />
     <div class="mast-copy">
       <p class="crumbs"><a href="/">Accueil</a> / Services</p>
       <p class="eyebrow">Les trois métiers</p>
@@ -22,7 +22,7 @@ const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
   <section class="section">
     <div class="wrap cards">
       {services.map((service) => (
-        <a class="card" data-tilt href={`/services/${service.slug}/`}>
+        <a class="card" href={`/services/${service.slug}/`}>
           <div class="card-visual"><img src={service.image} alt={service.alt} width="800" height="600" /></div>
           <div class="card-body">
             <p class="kicker">{service.kicker}</p>

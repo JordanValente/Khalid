@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Scene from "../../components/Scene.astro";
-import { pageTitle, paragraphs, site, zones } from "../../lib/content";
+import Cover from "../../components/Cover.astro";
+import { fallbackOrigin, pageTitle, paragraphs, site, zones } from "../../lib/content";
 import { breadcrumbNode } from "../../lib/schema";
 
 export function getStaticPaths() {
@@ -11,7 +11,7 @@ export function getStaticPaths() {
 const { zone } = Astro.props;
 const title = pageTitle(`Plomberie, électricité et climatisation à ${zone.name}`);
 const description = zone.summary;
-const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
+const origin = (Astro.site ?? new URL(fallbackOrigin)).origin;
 ---
 
 <Base
@@ -25,7 +25,7 @@ const origin = (Astro.site ?? new URL("https://khalid.netlify.app")).origin;
   ])]}
 >
   <section class="mast">
-    <Scene variant="compact" mood="atelier" />
+    <Cover image={site.heroImage} alt="" />
     <div class="mast-copy">
       <p class="crumbs"><a href="/">Accueil</a> / <a href="/zone/">Secteur</a> / {zone.name}</p>
       <p class="eyebrow">Commune</p>

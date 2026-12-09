@@ -37,18 +37,18 @@ export function businessNode(origin: string) {
     legalName: site.legalName || site.name,
     url: `${origin}/`,
     description: homeDescription(),
-    image: absolute(origin, "/og.svg"),
+    image: absolute(origin, site.heroImage || "/og.svg"),
     priceRange: site.priceRange,
     currenciesAccepted: "EUR",
     knowsLanguage: "fr-FR",
-    founder: { "@type": "Person", name: site.founder || site.name },
+    ...(site.founder.trim() ? { founder: { "@type": "Person", name: site.founder.trim() } } : {}),
     slogan: site.tagline,
     openingHours: site.openingHours,
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: DAYS,
-      opens: "08:00",
-      closes: "19:00",
+      opens: site.opens?.trim() || "08:00",
+      closes: site.closes?.trim() || "19:00",
     },
     knowsAbout: [
       "plomberie",
@@ -120,6 +120,22 @@ export function businessNode(origin: string) {
       "@type": "PropertyValue",
       name: "Habilitations",
       value: site.qualifications.trim(),
+    };
+  }
+  const rating = Number(site.review?.rating);
+  if (site.review?.text?.trim() && site.review.author?.trim() && Number.isFinite(rating)) {
+    node.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: rating,
+      reviewCount: 1,
+      bestRating: 5,
+    };
+    node.review = {
+      "@type": "Review",
+      author: { "@type": "Person", name: site.review.author.trim() },
+      datePublished: site.review.date,
+      reviewBody: site.review.text.trim(),
+      reviewRating: { "@type": "Rating", ratingValue: rating, bestRating: 5 },
     };
   }
   return node;

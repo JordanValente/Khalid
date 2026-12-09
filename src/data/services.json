@@ -3,63 +3,63 @@
     {
       "slug": "plomberie",
       "name": "Plomberie",
-      "kicker": "L’eau",
-      "summary": "Fuites, débouchages, robinetterie, WC et chauffe-eau. Le prix est dit avant de démonter.",
-      "lead": "Une fuite n’attend pas un devis d’un mois. On commence par ce qui se voit : l’origine, ce qui est abîmé, ce qui peut attendre.",
-      "body": "Le geste couvre la recherche de fuite, le débouchage, la robinetterie, les WC et le chauffe-eau. Quand une pièce est à changer, la référence et le montant sont annoncés avant la commande.\n\nL’eau est coupée seulement sur la zone utile. Les joints, les siphons et les alimentations se remplacent sans ouvrir tout le mur « pour voir ». Si le constat change une fois l’accès fait, le nouveau montant est validé avant de continuer.",
-      "delay": "Créneau sous quelques jours. Une fuite active est traitée en priorité, dans la journée quand le planning le permet.",
-      "image": "/images/plomberie.svg",
-      "alt": "Conduite cuivrée sur fond sombre, évocation d’une intervention de plomberie",
+      "kicker": "Sanitaire",
+      "summary": "Petits dépannages, robinet, mitigeur, évier et remplacement de chauffe-eau. Le prix est dit avant de démonter.",
+      "lead": "Une fuite, un mitigeur qui goutte ou un chauffe-eau en fin de course : le constat se fait sur place, le montant est annoncé avant les travaux.",
+      "body": "L’intervention couvre la recherche de fuite visible, le remplacement d’un robinet ou d’un mitigeur, le siphon, le flexible de douche et la reprise des joints. Le chauffe-eau se remplace quand le diagnostic le justifie, pas par habitude.\n\nLes pièces et leur prix sont annoncés avant commande. Si l’accès change le constat, le nouveau montant est validé avant de continuer.",
+      "delay": "Créneau confirmé par retour. Une fuite active est prise en priorité, du lundi au samedi.",
+      "image": "/images/plomberie.jpg",
+      "alt": "Mitigeur et alimentations cuivre sous un évier, photo d’illustration",
       "interventions": [
-        { "title": "Fuite et recherche", "text": "Fuite visible, suintement, trace au plafond. Repérage avant de casser." },
-        { "title": "Débouchage", "text": "Évier, douche, baignoire, WC. Sans promettre un miracle si la colonne est en cause." },
-        { "title": "Robinetterie et WC", "text": "Mitigeur, chasse, mécanisme, joint. Pièce annoncée avant pose." },
-        { "title": "Chauffe-eau", "text": "Plus d’eau chaude, fuite au groupe, diagnostic puis remplacement si c’est la bonne décision." }
+        { "title": "Robinet et mitigeur", "text": "Remplacement, mise en eau, contrôle des fuites aux raccords." },
+        { "title": "Évier et siphon", "text": "Banc, évier et siphon. Les joints se refont au passage." },
+        { "title": "Douche", "text": "Flexible, douchette, joint silicone autour du receveur." },
+        { "title": "Chauffe-eau", "text": "Plus d’eau chaude ou fuite au groupe : diagnostic, puis remplacement si c’est la bonne décision." }
       ],
       "faq": [
-        { "question": "Une fuite sous évier se répare-t-elle sans changer le meuble ?", "answer": "Oui, tant que le fond de meuble n’est pas détruit. On coupe l’alimentation, on change le flexible, le joint ou le siphon, puis on remet en eau sous contrôle." },
-        { "question": "Le débouchage est-il garanti si la colonne d’immeuble est bouchée ?", "answer": "Non. Si le bouchon est dans la colonne commune, l’intervention s’arrête à la limite du logement et le syndic doit prendre le relais. Ce constat est dit sur place." }
+        { "question": "Une fuite sous évier se répare-t-elle sans changer le meuble ?", "answer": "Oui, tant que le fond de meuble n’est pas détruit. On coupe l’alimentation, on change le flexible, le joint ou le siphon, puis on remet en eau." },
+        { "question": "Le chauffe-eau se chiffre-t-il au téléphone ?", "answer": "On peut donner un ordre de grandeur. Le montant ferme dépend de l’accès, du modèle et de l’état des raccordements. Il est confirmé avant la dépose." }
       ]
     },
     {
       "slug": "electricite",
       "name": "Électricité",
-      "kicker": "Le courant",
-      "summary": "Pannes, prises, éclairage et protections de tableau. Rien n’est ponté pour « faire tenir ».",
-      "lead": "Un disjoncteur qui saute n’est pas un mystère à laisser dans le coffret. Le circuit en cause est identifié, la protection est contrôlée.",
-      "body": "Prises, interrupteurs, luminaires, et remplacement ciblé de protections. Une mise en sécurité plus large, tableau compris, se chiffre avant d’ouvrir les murs.\n\nAucun fil n’est laissé dénudé, aucun disjoncteur n’est remplacé par un calibre plus fort pour masquer un défaut. Si l’installation demande un contrôle plus large qu’un dépannage, c’est écrit dans le compte-rendu, pas glissé dans la facture.",
-      "delay": "Dépannage sur créneau court. Un tableau complet se visite avant chiffrage.",
-      "image": "/images/electricite.svg",
-      "alt": "Filet lumineux sur fond sombre, évocation d’un circuit électrique",
+      "kicker": "Logement",
+      "summary": "Petits travaux et dépannages : prises, éclairage, circuit qui saute. Rien n’est ponté pour faire tenir.",
+      "lead": "Un disjoncteur qui saute ou une prise morte se traite sur le circuit en cause. Le calibre d’une protection n’est pas augmenté pour cacher un défaut.",
+      "body": "Prises, interrupteurs, points lumineux, recherche de panne. Un chantier plus large se chiffre avant d’ouvrir les murs.\n\nAucun fil n’est laissé dénudé. Si l’installation demande plus qu’un dépannage, c’est dit avant de continuer, pas ajouté en fin de facture.",
+      "delay": "Dépannage sur créneau court, du lundi au samedi. Un tableau complet se visite avant chiffrage.",
+      "image": "/images/electricite.jpg",
+      "alt": "Contrôle d’un tableau électrique résidentiel, photo d’illustration",
       "interventions": [
         { "title": "Panne de circuit", "text": "Plus de prises dans une pièce, différentiel qui ouvre, disjoncteur qui ne tient pas." },
         { "title": "Appareillage", "text": "Prises, interrupteurs, va-et-vient, points lumineux." },
-        { "title": "Tableau", "text": "Remplacement d’une protection, repérage des circuits, mise en sécurité ciblée." },
-        { "title": "Éclairage", "text": "Pose ou remplacement d’un luminaire, avec vérification du point d’accroche." }
+        { "title": "Éclairage", "text": "Pose ou remplacement d’un luminaire, avec vérification du point d’accroche." },
+        { "title": "Mise en sécurité ciblée", "text": "Uniquement ce qui est hors d’usage. Le reste du tableau n’est pas refait sans devis." }
       ],
       "faq": [
-        { "question": "Pourquoi ne pas simplement monter le calibre du disjoncteur ?", "answer": "Parce que le calibre protège le câble, pas l’appareil qui gêne. L’augmenter masque un échauffement. On cherche le défaut, on ne le cache pas." },
-        { "question": "Faut-il refaire tout le tableau pour une prise morte ?", "answer": "Non. Une prise morte se traite sur son circuit. Le tableau n’est ouvert en remplacement que si la protection est hors d’usage ou inadaptée." }
+        { "question": "Pourquoi ne pas simplement monter le calibre du disjoncteur ?", "answer": "Parce que le calibre protège le câble. L’augmenter masque un échauffement. On cherche le défaut, on ne le cache pas." },
+        { "question": "Faut-il refaire tout le tableau pour une prise morte ?", "answer": "Non. Une prise morte se traite sur son circuit. Le tableau n’est repris que si la protection est hors d’usage ou inadaptée." }
       ]
     },
     {
       "slug": "climatisation",
-      "name": "Climatisation",
-      "kicker": "L’air",
-      "summary": "Entretien, dépannage et pose de monosplit. Le fluide frigorigène reste une affaire d’habilité.",
-      "lead": "Un split qui souffle tiède, qui goutte ou qui hurle se diagnostique sur place. L’entretien ne promet pas une température magique.",
-      "body": "Filtres, écoulement des condensats, mesures, bruit, puis un compte-rendu court. La pose d’un monosplit se visite avant chiffrage : support du mur, longueur de liaison, évacuation, alimentation électrique.\n\nLa manipulation du fluide frigorigène relève d’un professionnel habilité. Les attestations se renseignent dans les réglages du site et s’affichent ici dès qu’elles sont saisies.",
-      "delay": "Entretien sur rendez-vous. Une pose se cale après la visite, pas au téléphone.",
-      "image": "/images/climatisation.svg",
-      "alt": "Anneau d’air pâle sur fond sombre, évocation d’une climatisation",
+      "name": "Chauffage et climatisation",
+      "kicker": "Air et chaleur",
+      "summary": "Pose, entretien et dépannage de climatiseurs. Manipulation des fluides avec l’attestation F-Gaz.",
+      "lead": "Un split qui souffle tiède, qui goutte ou qui ne démarre plus se diagnostique sur place. La pose se visite avant chiffrage.",
+      "body": "Entretien des filtres et des condensats, dépannage, pose. La visite de pose regarde le support du mur, la longueur de liaison, l’évacuation et l’alimentation électrique.\n\nLa manipulation du fluide frigorigène se fait avec l’attestation d’aptitude F-Gaz. Les habilitations sont aussi rappelées dans les mentions légales.",
+      "delay": "Entretien sur rendez-vous. Une pose se cale après la visite.",
+      "image": "/images/climatisation.jpg",
+      "alt": "Unité intérieure de climatisation dans un séjour ensoleillé, photo d’illustration",
       "interventions": [
-        { "title": "Entretien", "text": "Filtres, bac à condensats, contrôle visuel des liaisons, essai de fonctionnement." },
+        { "title": "Entretien", "text": "Filtres, bac à condensats, contrôle visuel, essai de fonctionnement." },
         { "title": "Dépannage", "text": "Ne démarre plus, souffle tiède, goutte dans la pièce, bruit nouveau." },
-        { "title": "Pose monosplit", "text": "Visite, implantation, alimentation, puis pose. Le montant dépend du mur et de la liaison." },
-        { "title": "Condensats", "text": "Écoulement bouché, pompe, pente. Souvent la cause d’une fuite d’eau attribuée à tort au fluide." }
+        { "title": "Pose", "text": "Visite, implantation, alimentation, puis pose. Le montant dépend du mur et de la liaison." },
+        { "title": "Condensats", "text": "Écoulement bouché ou pente insuffisante, souvent la cause d’une fuite d’eau." }
       ],
       "faq": [
-        { "question": "À quelle fréquence entretenir un split ?", "answer": "Une fois par an pour un usage domestique, avant la saison chaude. Un local professionnel qui tourne toute l’année gagne à un passage plus rapproché." },
+        { "question": "À quelle fréquence entretenir un split ?", "answer": "Une fois par an pour un usage domestique, avant la saison chaude. Un local qui tourne toute l’année gagne à un passage plus rapproché." },
         { "question": "Peut-on annoncer le prix d’une pose au téléphone ?", "answer": "On peut donner un ordre de grandeur. Le montant ferme attend la visite : nature du mur, longueur de liaison, évacuation et ligne électrique changent le chantier." }
       ]
     }
