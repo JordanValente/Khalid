@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Cover from "../components/Cover.astro";
-import { fallbackOrigin, mailHref, pageTitle, services, site } from "../lib/content";
+import { fallbackOrigin, mailHref, pageTitle, phoneHref, services, site } from "../lib/content";
 import { breadcrumbNode } from "../lib/schema";
 
 const title = pageTitle("Contact");
@@ -21,7 +21,14 @@ const origin = (Astro.site ?? new URL(fallbackOrigin)).origin;
   </section>
   <section class="section">
     <div class="wrap">
-      {mailHref() && <p class="direct-mail">Ou directement : <a href={mailHref()}>{site.email}</a></p>}
+      {(phoneHref() || mailHref()) && (
+        <p class="direct-mail">
+          Ou directement :
+          {phoneHref() && <> <a href={phoneHref()}>{site.phone}</a></>}
+          {phoneHref() && mailHref() && " · "}
+          {mailHref() && <a href={mailHref()}>{site.email}</a>}
+        </p>
+      )}
       <form class="form" name="contact" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="contact" />
         <p class="hp" aria-hidden="true"><label>Ne pas remplir<input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
