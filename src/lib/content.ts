@@ -5,7 +5,7 @@ import faqJson from "../data/faq.json";
 import galleryJson from "../data/gallery.json";
 import zonesJson from "../data/zones.json";
 
-export const fallbackOrigin = "https://epc-confort.netlify.app";
+export const fallbackOrigin = "https://epcconfort.netlify.app";
 
 export interface Theme {
   paper: string;

@@ -7,7 +7,7 @@ Site vitrine (Astro) pour la plomberie, le chauffage, la climatisation et l’é
 1. Importer le dépôt.
 2. Laisser la commande `npm run build` et le dossier `dist` (`netlify.toml`).
 3. Au premier déploiement, Netlify détecte le formulaire `contact`.
-4. Si l’adresse du site n’est pas `https://epc-confort.netlify.app`, la remplacer dans `astro.config.mjs` et `public/admin/config.yml`.
+4. Si l’adresse du site n’est pas `https://epcconfort.netlify.app`, la remplacer dans `astro.config.mjs` et `public/admin/config.yml`.
 
 ## Back-office
 

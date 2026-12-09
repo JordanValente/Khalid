@@ -2,8 +2,8 @@ backend:
   name: git-gateway
   branch: main
 locale: fr
-site_url: https://epc-confort.netlify.app
-display_url: https://epc-confort.netlify.app
+site_url: https://epcconfort.netlify.app
+display_url: https://epcconfort.netlify.app
 logo_url: /favicon.svg
 media_folder: public/images/uploads
 public_folder: /images/uploads
